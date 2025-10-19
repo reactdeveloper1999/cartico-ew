@@ -1,7 +1,10 @@
 // Config
-if (process.env.NODE_ENV !== "PRODUCTION") {
-  require("dotenv").config({ path: "backend/config/.env" });
-}
+// if (process.env.NODE_ENV !== "production") {
+//   console.log(process.env.NODE_ENV, "mode");
+//   require("dotenv").config({ path: "backend/config/.env" });
+// }
+const dotenv = require("dotenv");
+dotenv.config();
 const connectDB = require("./config/database.js");
 const cloudinary = require("cloudinary");
 const app = require("./app.js");

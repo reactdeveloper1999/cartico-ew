@@ -10,10 +10,10 @@ const compression = require("compression");
 const cors = require("cors");
 const fileUpload = require("express-fileupload");
 // Config
-if (process.env.NODE_ENV !== "production") {
-  // const path = require("path");
-  require("dotenv").config({ path: "backend/config/.env" });
-}
+// if (process.env.NODE_ENV !== "production") {
+//   // const path = require("path");
+//   require("dotenv").config({ path: "backend/config/.env" });
+// }
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
@@ -40,7 +40,9 @@ app.use("/api/ecommerce/v1", productRouter);
 app.use("/api/ecommerce/v1", userRouter);
 app.use("/api/ecommerce/v1", orderRouter);
 app.use("/api/ecommerce/v1", payment);
-
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
 // app.use(express.static(path.join(__dirname, "../frontend/build")));
 // app.get("*", (req, res) => {
 //   res.sendFile(path.resolve(__dirname, "../frontend/build/index.html"));
