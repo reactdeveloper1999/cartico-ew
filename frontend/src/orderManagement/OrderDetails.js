@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import styles from "./OrderDetails.module.css";
 import MetaData from "../components/layout/MetaData";
 import { Typography } from "@material-ui/core";
@@ -51,15 +51,15 @@ const OrderDetails = () => {
                   <div className={styles["orderDetails-shipping-area-box"]}>
                     <div>
                       <p>Name:</p>
-                      <span>{user?.name}</span>
+                      <p>{user?.name}</p>
                     </div>
                     <div>
                       <p>Phone:</p>
-                      <span>{shippingInfo?.phoneNo}</span>
+                      <p>{shippingInfo?.phoneNo}</p>
                     </div>
                     <div>
                       <p>Address:</p>
-                      <span className={styles["address"]}>{address}</span>
+                      <p>{address}</p>
                     </div>
                   </div>
                 )}
@@ -102,8 +102,10 @@ const OrderDetails = () => {
                   {order && orderItems ? (
                     orderItems.map((item) => (
                       <div key={item.productId}>
-                        <img src={item.image} alt="" />
-                        <Link className={styles["link"]}>
+                        <div className={styles["image-container"]}>
+                          <img src={item.image} alt={item.name} />
+                        </div>
+                        {/* <Link className={styles["link"]}>
                           <div>
                             <MdOutlineDriveFileRenameOutline />
                             <p className={styles["name"]}>{item.name}</p>
@@ -115,7 +117,22 @@ const OrderDetails = () => {
                               <p>{(item.price * item.quantity).toFixed(2)}</p>
                             </div>
                           </div>
-                        </Link>
+                        </Link> */}
+                        <div className={styles["details"]}>
+                          <Link className={styles["link"]} to="/cart">
+                            <MdOutlineDriveFileRenameOutline />
+                            <p className={styles["name"]}>{item.name}</p>
+                          </Link>
+                          <div className={styles["detail"]}>
+                            <div>
+                              <p> {item.quantity}</p> <span>x</span>
+                            </div>
+                            <div>
+                              <p>{item.price.toFixed(1)}</p> <span>=</span>{" "}
+                            </div>
+                            <p>{(item.price * item.quantity).toFixed(2)}</p>
+                          </div>
+                        </div>
                       </div>
                     ))
                   ) : (

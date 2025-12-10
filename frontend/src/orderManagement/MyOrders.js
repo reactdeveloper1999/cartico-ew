@@ -17,62 +17,58 @@ const MyOrders = () => {
   const alert = useAlert();
   const { error, loading, orders } = useSelector((state) => state.getOrders);
   const { user } = useSelector((state) => state.user);
+
   const columns = [
-    { field: "_id", headersName: "Product Id", minWidth: 200, flex: 0.2 },
+    { field: "_id", headerName: "Product ID", minWidth: 200, flex: 0.5 },
     {
       field: "status",
-      headersName: "Status",
-      minWidth: 80,
-      flex: 0.1,
-      cellClassName: (params) => {
-        return params.row.status === "Delivered" ? greenColor : redColor;
-      },
+      headerName: "Status",
+      minWidth: 100,
+      flex: 0.2,
+      cellClassName: (params) =>
+        params.row.status === "Delivered" ? styles.greenColor : styles.redColor,
     },
     {
       field: "itemQty",
-      headersName: "Items Qty",
+      headerName: "Items Qty",
       minWidth: 80,
-      flex: 0.1,
+      flex: 0.2,
       type: "number",
     },
     {
       field: "amount",
-      headersName: "Amount",
-      minWidth: 250,
-      flex: 0.2,
+      headerName: "Amount",
+      minWidth: 150,
+      flex: 0.3,
       type: "number",
     },
     {
       field: "actions",
-      headersName: "Actions",
-      minWidth: 160,
+      headerName: "Actions",
+      minWidth: 120,
       flex: 0.2,
-      type: "number",
-      renderCell: (params) => {
-        return (
-          <Link to={params.row._id}>
-            <MdOutlineLaunch />
-          </Link>
-        );
-      },
+      renderCell: (params) => (
+        <Link to={params.row._id}>
+          <MdOutlineLaunch />
+        </Link>
+      ),
     },
   ];
-  const rows = [];
-  orders &&
-    orders.forEach((item, index) => {
-      rows.push({
-        _id: item._id,
-        status: item.orderStatus,
-        itemQty: item.orderItems.length,
-        amount: item.totalPrice,
-      });
-    });
+
+  const rows = orders?.map((item) => ({
+    _id: item._id,
+    status: item.orderStatus,
+    itemQty: item.orderItems.length,
+    amount: item.totalPrice,
+  }));
+
   useEffect(() => {
     if (error) {
       alert.error(error);
       dispatch(clearError2());
     }
-  }, [dispatch, alert, error, loading]);
+  }, [dispatch, alert, error]);
+
   useEffect(() => {
     dispatch(myOrders());
   }, [dispatch]);
@@ -81,30 +77,31 @@ const MyOrders = () => {
       {loading ? (
         <Loader />
       ) : (
-        <Fragment>
-          <div className={styles["myOrder-main"]}>
-            <ScreenVisual />
-            <MetaData title={`${user.name}'s orders`} />
-            <Box sx={{ height: 500, width: "100%" }}>
-              <Typography sx={{ textAlign: "center", mt: 5, mb: 2 }}>
-                Manage Orders
-              </Typography>
-              <div className={styles["myOrders-page"]}>
+        <div className={styles["myOrder-main"]}>
+          <ScreenVisual />
+          <MetaData title={`${user.name}'s orders`} />
+          <Box sx={{ width: "100%", overflowX: "auto" }}>
+            <Typography sx={{ textAlign: "center", mt: 3, mb: 2 }}>
+              Manage Orders
+            </Typography>
+            <div className={styles["myOrders-page"]}>
+              <div className={styles["dataGridWrapper"]}>
                 <DataGrid
                   rows={rows}
                   columns={columns}
-                  getRowId={(rows) => rows._id}
+                  getRowId={(row) => row._id}
                   pageSizeOptions={[10, 100]}
                   disableRowSelectionOnClick
                   className={styles["data-grid-main-container"]}
+                  autoHeight
                 />
               </div>
-              <Typography
-                className={styles["heading-owner"]}
-              >{`${user.name}'s Orders`}</Typography>
-            </Box>
-          </div>
-        </Fragment>
+            </div>
+            <Typography className={styles["heading-owner"]}>
+              {`${user.name}'s Orders`}
+            </Typography>
+          </Box>
+        </div>
       )}
     </Fragment>
   );

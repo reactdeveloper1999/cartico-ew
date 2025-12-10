@@ -39,22 +39,22 @@ const ConfrimOrder = () => {
             <div className={styles["confirm-shipping-area-box"]}>
               <div>
                 <p>Name:</p>
-                <span>{user.name}</span>
+                <p>{user.name}</p>
               </div>
               <div>
                 <p>Phone:</p>
-                <span>{shippingInfo.phoneNo}</span>
+                <p>{shippingInfo.phoneNo}</p>
               </div>
               <div>
                 <p>Address:</p>
-                <span>{address}</span>
+                <p>{address}</p>
               </div>
             </div>
           </div>
           <div className={styles["confrim-cartItems-container"]}>
             <Typography>Cart Items:</Typography>
             <div className={styles["confirm-cartItems-box"]}>
-              {cartItems ? (
+              {cartItems?.length > 0 ? (
                 cartItems.map((item) => (
                   <div key={item.productId}>
                     <div className={styles["image-container"]}>
@@ -67,46 +67,52 @@ const ConfrimOrder = () => {
                         <p className={styles["name"]}>{item.name}</p>
                       </Link>
                       <div className={styles["detail"]}>
-                        <p className={styles["quantity"]}>{item.quantity}</p>{" "}
-                        <p> X</p> <p>{item.price.toFixed(1)}</p> ={" "}
+                        <div>
+                          <p> {item.quantity}</p> <span>x</span>
+                        </div>
+                        <div>
+                          <p>{item.price.toFixed(1)}</p> <span>=</span>{" "}
+                        </div>
                         <p>{item.totalPrice.toFixed(2)}</p>
                       </div>
                     </div>
                   </div>
                 ))
               ) : (
-                <div>Cart is Empty</div>
+                <div className={styles["empty-card"]}>Cart is Empty</div>
               )}
             </div>
           </div>
         </div>
         <div>
-          <div className={styles["orderSummary"]}>
-            <Typography>Order Summery</Typography>
-            <div>
+          {cartItems.length > 0 && (
+            <div className={styles["orderSummary"]}>
+              <Typography>Order Summery</Typography>
               <div>
-                <p>Subtotal:</p>
-                <span>₹{subTotal.toFixed(2)}</span>
+                <div>
+                  <p>Subtotal:</p>
+                  <span>₹{subTotal.toFixed(2)}</span>
+                </div>
+                <div>
+                  <p>Shipping Charges:</p>
+                  <span>₹{shippingCharges}</span>
+                </div>
+                <div>
+                  <p>GST:</p>
+                  <span>₹{tax.toFixed(1)}</span>
+                </div>
               </div>
-              <div>
-                <p>Shipping Charges:</p>
-                <span>₹{shippingCharges}</span>
-              </div>
-              <div>
-                <p>GST:</p>
-                <span>₹{tax.toFixed(1)}</span>
-              </div>
-            </div>
 
-            <div className={styles["orderSummaryTotal"]}>
-              <p>
-                <b>Total:</b>
-              </p>
-              <span>₹{payTotalAmount.toFixed(2)}</span>
-            </div>
+              <div className={styles["orderSummaryTotal"]}>
+                <p>
+                  <b>Total:</b>
+                </p>
+                <span>₹{payTotalAmount.toFixed(2)}</span>
+              </div>
 
-            <button onClick={proceedToPayment}>Proceed To Payment</button>
-          </div>
+              <button onClick={proceedToPayment}>Proceed To Payment</button>
+            </div>
+          )}
         </div>
       </div>
     </Fragment>

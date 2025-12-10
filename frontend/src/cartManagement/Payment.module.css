@@ -151,6 +151,11 @@
   .order-main-container > div > p{
     font: 400 1.5vmax "Rubik";
   }
+  @media screen and (max-width:700px){
+     .order-main-container > div > p{
+    font: 400 2.1vmax "Rubik";
+  }
+  }
   .order-main-container > div  button{
     padding: 7px 10px;
     border-radius: 4px;

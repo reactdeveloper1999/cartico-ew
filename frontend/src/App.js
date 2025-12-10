@@ -171,7 +171,11 @@ const App = () => {
             path="/update/profile"
             element={
               <Suspense fallback={<Loading />}>
-                <ProtectedRoute loading={loading} isAuthenticated={auth}>
+                <ProtectedRoute
+                  tedRoute
+                  loading={loading}
+                  isAuthenticated={auth}
+                >
                   <ProfileUpdate />
                 </ProtectedRoute>
               </Suspense>

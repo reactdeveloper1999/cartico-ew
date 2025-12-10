@@ -12,8 +12,8 @@ const ProtectedRoute = ({
       alert(
         "You're not Allowed for this Role & You Cannot Access Dashboard: For that Please Login As a Admin"
       );
+      return <Navigate to="/account" />;
     }
-    return <Navigate to="/account" />;
   }
 
   if (isAuthenticated === false && loading === false && adminRoute) {

@@ -187,7 +187,7 @@ const Home = () => {
               ) : (
                 <div className={styles?.single_product_container}>
                   <div className={styles?.heading}>
-                    <p>Save 30-50%</p>
+                    <p>Laptops</p>
                   </div>
 
                   {filterLaptopProducts && filterLaptopProducts.length >= 4 ? (

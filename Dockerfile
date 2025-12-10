@@ -12,7 +12,7 @@ WORKDIR /app
 # Adjust path if your package.json is in root
 COPY package*.json ./
 
-# ✅ Install only production dependencies
+# ✅ Install only production dependencies   
 RUN npm install --production
 
 # ✅ Copy the backend folder into the container
